@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>فرم ثبت مشخصات</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            direction: rtl;
+            background: #f2f2f2;
+        }
+        form {
+            width: 300px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+        }
+        button {
+            background: #25D366;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<form onsubmit="sendToWhatsApp(); return false;">
+    <h3>ثبت مشخصات</h3>
+
+    <input type="text" id="fullname" placeholder="نام و نام خانوادگی" required>
+    <input type="tel" id="phone" placeholder="شماره تماس" required>
+
+    <button type="submit">ارسال به واتساپ</button>
+</form>
+
+<script>
+function sendToWhatsApp() {
+    var name = document.getElementById("fullname").value;
+    var phone = document.getElementById("phone").value;
+
+    var whatsappNumber = "989XXXXXXXXX"; // شماره واتساپ خودت با کد کشور
+    var message = 
+        "نام و نام خانوادگی: " + name + "%0A" +
+        "شماره تماس: " + phone;
+
+    var url = "https://wa.me/" + whatsappNumber + "?text=" + message;
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
